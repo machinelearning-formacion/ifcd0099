@@ -1,6 +1,6 @@
 # IFCD0099 · Inteligencia Artificial Generativa y Mejora de la Productividad
 
-Recursos digitales del libro de Miguel F. Ferrer Pareja (Ediciones Paraninfo): cuadernos que se
+Recursos digitales del libro de Miguel F. Ferrer Pareja: cuadernos que se
 ejecutan en el navegador (JupyterLite), herramientas interactivas y tests de autoevaluación.
 
 Web: https://machinelearning-formacion.github.io/ifcd0099/
