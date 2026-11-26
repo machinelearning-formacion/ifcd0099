@@ -1,0 +1,11 @@
+codigo;tipo;titulo;destino
+u1-01;ejecuta;Un modelo de lenguaje con el Quijote;lab/notebooks/index.html?path=u1/modelo_lenguaje_quijote.ipynb
+u1-02;explora;La temperatura y la siguiente palabra;recursos/u1/temperatura.html
+u1-03;ejecuta;Imágenes y sonido como números;lab/notebooks/index.html?path=u1/imagen_sonido.ipynb
+u1-04;compruebalo;Test de la unidad 1;recursos/u1/test.html
+u2-01;ejecuta;Inventario, ahorro, bandeja de entrada y asistente;lab/notebooks/index.html?path=u2/productividad.ipynb
+u2-02;explora;Calculadora del ahorro neto;recursos/u2/ahorro.html
+u2-03;compruebalo;Test de la unidad 2;recursos/u2/test.html
+u3-01;ejecuta;Datos, gráficos, consultas y cuadro de mando;lab/notebooks/index.html?path=u3/datos_electricidad.ipynb
+u3-02;explora;Cuadro de mando interactivo de la electricidad;recursos/u3/cuadro.html
+u3-03;compruebalo;Test de la unidad 3;recursos/u3/test.html

@@ -1,0 +1,235 @@
+## Introducción a la IA Generativa
+
+Este libro sigue el programa de la especialidad formativa IFCD0099, Inteligencia Artificial Generativa y Mejora de la Productividad, y dedica una unidad a cada uno de sus tres módulos. Está pensado para profesionales de cualquier sector, sin conocimientos de programación: los conceptos se explican con ejemplos y los pequeños programas que acompañan al texto se ejecutan con un clic en el navegador desde los códigos QR. El programa oficial menciona herramientas concretas, como Microsoft Copilot, ChatGPT, Google Duet AI o Power BI. El libro explica cómo funcionan en realidad este tipo de herramientas, sin depender de una versión concreta: los nombres, los precios y las pantallas cambian cada pocos meses; los principios, no.
+
+## La inteligencia artificial
+
+## Qué es
+
+La expresión inteligencia artificial nació en una propuesta de investigación de 1955 que planteaba estudiar, durante el verano de 1956 en el Dartmouth College, la conjetura de que cualquier rasgo de la inteligencia puede describirse con tanta precisión que una máquina pueda simularlo. Hoy se llama inteligencia artificial (IA) al campo que construye sistemas capaces de realizar tareas que, hechas por una persona, requerirían inteligencia: reconocer una imagen, entender una pregunta, traducir, planificar o decidir.
+
+Dentro de ese campo amplio, la IA generativa es la que crea contenido nuevo: textos, imágenes, sonidos, vídeos o código. Un sistema que clasifica correos en "deseado" y "no deseado" no es generativo; uno que redacta la respuesta a un correo, sí. La diferencia importa porque cambia los riesgos: un clasificador puede equivocarse de categoría; un generador puede producir un texto convincente y falso.
+
+## Una historia en pocas etapas
+
+La IA ha avanzado a saltos, con épocas de entusiasmo seguidas de decepción. Para entender el momento actual basta con cinco etapas: Reglas escritas a mano (desde los años cincuenta). Los primeros programas seguían reglas que programaba una persona. En 1966, ELIZA mantenía conversaciones escritas buscando palabras clave en la frase del usuario y devolviendo respuestas preparadas; su autor se sorprendió de que algunas personas le atribuyeran comprensión. Es la primera lección sobre los asistentes conversacionales: parecer que se entiende no es lo mismo que entender. Aprendizaje automático (desde los años ochenta y noventa). En lugar de escribir las reglas, se deja que el sistema las descubra a partir de ejemplos. Aprendizaje profundo (desde 2012). Las redes neuronales con muchas capas, entrenadas con grandes cantidades de datos y con tarjetas gráficas, mejoraron de golpe el reconocimiento de imágenes y de voz. Transformers y grandes modelos de lenguaje (desde 2017). Una nueva arquitectura de red, el transformer, permitió entrenar modelos de lenguaje con cantidades de texto sin precedentes. En 2020 se mostró que un modelo suficientemente grande podía realizar tareas nuevas a partir de unas pocas instrucciones y ejemplos escritos, sin entrenarlo de nuevo. Asistentes generativos al alcance de todos (desde 2022). El 30 de noviembre de 2022, OpenAI presentó ChatGPT, un asistente conversacional que cualquiera podía probar gratis; en pocos meses, los grandes fabricantes de software integraron asistentes similares en sus programas de oficina.
+
+## Panorama y futuro
+
+La IA generativa convive hoy con otras formas de IA que llevan años en uso y apenas se notan: el filtro de correo no deseado, el recomendador de una tienda en línea, el reconocimiento de voz del teléfono o la detección de fraude en los pagos con tarjeta. Lo nuevo es que los modelos generativos trabajan con el lenguaje, que es la herramienta principal de casi cualquier trabajo de oficina, y que se usan sin necesidad de programar: basta con escribir lo que se quiere.
+
+Sobre el futuro conviene ser prudente. La historia de la IA está llena de predicciones que no se cumplieron, en ambos sentidos. Lo que sí puede afirmarse es que los modelos actuales tienen limitaciones conocidas, que este libro explica con ejemplos (se equivocan con seguridad, no distinguen por sí mismos lo verdadero de lo falso y dependen de los datos con que se entrenaron), y que la regulación europea ya establece obligaciones para quienes los desarrollan y los usan.
+
+## Cómo aprende una máquina
+
+## Aprender de ejemplos
+
+El aprendizaje automático (machine learning) consiste en que un programa mejore en una tarea a partir de la experiencia, es decir, de ejemplos. Un sistema que aprende a distinguir correos no deseados no recibe una lista de reglas, sino miles de correos ya clasificados; a partir de ellos ajusta millones de números internos, los parámetros, hasta que sus respuestas coinciden lo más posible con las correctas. Ese proceso es el entrenamiento. Una vez entrenado, el sistema se aplica a correos nuevos; esa fase se llama inferencia y es la que vive el usuario.
+
+Según el tipo de ejemplos, se distinguen tres grandes formas de aprender: Supervisado: cada ejemplo viene con la respuesta correcta (este correo es no deseado; esta casa costó tanto). El sistema aprende a predecir la respuesta. No supervisado: los ejemplos no traen respuesta y el sistema busca estructura, como grupos de clientes parecidos. Por refuerzo: el sistema actúa, recibe una recompensa o una penalización y aprende qué acciones le convienen.
+
+Los modelos de lenguaje generativos combinan las tres. Se entrenan primero con enormes cantidades de texto para predecir la siguiente palabra; después, con ejemplos de instrucciones y buenas respuestas; y por último, con las preferencias de personas que comparan varias respuestas, una forma de aprendizaje por refuerzo. La sección explica cada fase.
+
+## Tres ideas que conviene retener
+
+Un modelo es tan bueno como sus datos. Si los ejemplos contienen errores o sesgos, el modelo los aprende. Si una situación no aparece en los datos, el modelo no sabe qué hacer con ella, aunque responda igualmente. Aprender no es memorizar. El objetivo es acertar con casos nuevos, no repetir los ejemplos. Un modelo que memoriza sus datos de entrenamiento puede reproducirlos literalmente, lo que plantea problemas de privacidad y de propiedad intelectual. Un modelo da probabilidades, no certezas. Incluso cuando responde con aplomo, está eligiendo la opción que considera más probable. La probabilidad alta no garantiza que la respuesta sea verdadera.
+
+Las secciones siguientes comprueban las tres ideas con un modelo de lenguaje construido paso a paso.
+
+## El lenguaje como datos
+
+El procesamiento del lenguaje natural (PLN) es la parte de la IA que trabaja con el lenguaje humano: traducir, resumir, clasificar textos, responder preguntas o generar texto nuevo. Para que un programa pueda aprender del lenguaje, primero hay que convertir el texto en números. Esta sección lo hace con un texto que todo el mundo conoce: El ingenioso hidalgo don Quijote de la Mancha, de Miguel de Cervantes, en la edición digital de dominio público del Proyecto Gutenberg. Los listados son breves y se ejecutan en el cuaderno del recurso U1-01; no hace falta entender cada línea de código para seguir el razonamiento, porque el texto explica los resultados.
+
+## Un corpus
+
+Un conjunto de textos que se usa para entrenar o estudiar un modelo se llama corpus. El primer listado mide el del Quijote. El Quijote tiene algo más de dos millones de caracteres y 381 223 palabras, de las que 22 936 son distintas. El listado separa sus dos partes, publicadas en 1605 y 1615, porque más adelante se entrenará un modelo con la primera y se pondrá a prueba con la segunda. Las palabras más frecuentes son palabras gramaticales: que, de, y, la. En el otro extremo, casi la mitad de las palabras distintas (el 49 \ aparecen una sola vez.
+
+La última parte del resultado muestra una regularidad curiosa: al multiplicar el puesto de una palabra en la lista de frecuencias por el número de veces que aparece, se obtienen cifras del mismo orden (entre unas 20 000 y unas 47 000) aunque el puesto vaya de 1 a 1 000. Es decir, la palabra del puesto 10 aparece aproximadamente diez veces menos que la del puesto 1. Esta relación, que se observa en casi cualquier texto largo, tiene una consecuencia práctica: por grande que sea un corpus, siempre habrá muchas palabras y expresiones que aparezcan muy pocas veces, y un modelo no podrá aprender bien de ellas.
+
+## Tokens
+
+Los modelos de lenguaje no trabajan con palabras, sino con tokens: los trozos en los que se divide el texto. Usar palabras completas obligaría a tener un vocabulario enorme y dejaría fuera cualquier palabra nueva; usar letras sueltas haría las secuencias muy largas. La solución habitual es intermedia: trocear el texto en subpalabras. El método más extendido, la codificación por pares de bytes (BPE), empieza con las letras sueltas y une una y otra vez el par de símbolos que aparece junto con más frecuencia. El listado aprende 1 000 uniones con la primera parte del Quijote y trocea con ellas una frase actual.
+
+Las primeras uniones son terminaciones muy frecuentes del español (e, a, o o s a final de palabra, marcado con el guion bajo) y grupos como qu o que. La frase de prueba tiene 8 palabras y se convierte en 22 tokens. Las palabras frecuentes en el Quijote (el, la, de) quedan enteras; las que Cervantes nunca escribió, como teletrabajo o productividad, se descomponen en trozos conocidos (t, el, e, trab, ajo). Ninguna palabra queda fuera: cualquier texto se puede escribir con el vocabulario de tokens.
+
+Esto tiene consecuencias prácticas para quien usa un asistente. Los límites de longitud y los precios de los servicios de IA se expresan en tokens, no en palabras. Y un mismo texto ocupa más tokens en un idioma que el modelo ha visto poco en su entrenamiento, porque sus palabras se trocean más.
+
+## La probabilidad de la siguiente palabra
+
+Un modelo de lenguaje es, en esencia, un sistema que asigna probabilidades a la siguiente palabra (o token) dado lo que va antes. La versión más sencilla, el modelo de n-gramas, cuenta en el corpus qué palabras siguen a cada grupo de palabras. El módulo ngramas.py del cuaderno hace ese recuento con la primera parte del Quijote; el listado consulta tres contextos de dos palabras.
+
+Tras la mancha, lo más probable es una coma (54,0 \ cerrar el nombre de don Quijote; le siguen soneto y capítulo, que vienen de los títulos de los poemas y capítulos del libro. Tras dijo sancho, el 66 \ veces sigue un signo de puntuación, y tras el famoso, la palabra más probable es don. El modelo no sabe nada de don Quijote ni de la Mancha: solo ha contado qué viene después de qué. Y, sin embargo, con esas probabilidades ya puede escribir.
+
+## Palabras como vectores
+
+Un modelo de n-gramas trata cada palabra como un símbolo aislado: para él, caballero y escudero son tan distintas como caballero y noche. Los modelos modernos representan cada palabra (o token) como un vector, una lista de cientos de números, de modo que las palabras que aparecen en contextos parecidos tengan vectores parecidos. El listado construye vectores de 100 números para las 3 000 palabras más frecuentes del Quijote a partir de qué palabras aparecen cerca de cuáles, y busca las cinco más parecidas a algunas de ellas.
+
+Sin ninguna explicación, el método agrupa caballero con andante, valiente, venturoso, enamorado y famoso, los adjetivos que lo acompañan en el libro; dineros con joyas y camisas; y noche con día y silencio. Algunas cercanías son de significado y otras de uso: llorar aparece cerca de llover y de comenzó, porque en el texto se "comienza a llorar". Los vectores capturan cómo se usan las palabras, que es una aproximación, no una definición, de lo que significan. Los grandes modelos de lenguaje aprenden vectores de este tipo para cada token como parte de su entrenamiento, y es lo que les permite tratar de forma parecida expresiones que nunca han visto juntas.
+
+## Cómo escribe un modelo de lenguaje
+
+## Palabra a palabra
+
+Un modelo de lenguaje genera texto repitiendo un paso muy sencillo: calcula las probabilidades de la siguiente palabra, elige una, la añade al texto y vuelve a empezar con el texto ampliado. Así funcionan también los grandes modelos de los asistentes, con dos diferencias de escala: trabajan con tokens en lugar de palabras y calculan las probabilidades con una red neuronal de miles de millones de parámetros, no con un recuento.
+
+¿Cómo se elige la palabra? Si se tomara siempre la más probable, el texto sería repetitivo. Si se eligiera completamente al azar, sería un disparate. Los modelos sortean la palabra según sus probabilidades, y la temperatura regula cuánto se favorece a las más probables.
+
+La temperatura. Con temperatura baja, las palabras probables se vuelven todavía más probables y el modelo elige casi siempre la favorita: el texto es predecible y tiende a repetirse. Con temperatura 1, se respetan las probabilidades aprendidas. Con temperatura alta, las probabilidades se igualan y aparecen palabras menos esperadas: el texto es más variado y más arriesgado. Algunos asistentes permiten ajustar este parámetro, a veces con nombres como "creatividad"; otros lo fijan por dentro.
+
+El listado escribe 25 palabras a partir de don quijote con el modelo de n-gramas y tres temperaturas. Con temperatura 0,1, el modelo cae en un bucle de las expresiones más frecuentes (y que, por lo menos, y que, por...). Con temperatura 1 y 3, produce frases con aire cervantino que no están en el libro: más podían los emperadores que los caballeros andantes. Es importante entender qué ha pasado: el modelo no ha pensado lo que quería decir y luego lo ha escrito, sino que ha encadenado palabras probables. Si el resultado parece tener sentido, es porque el lenguaje que ha imitado lo tenía.
+
+La temperatura no cambia qué palabras conoce el modelo, solo cómo reparte la probabilidad entre ellas. El listado siguiente lo muestra con el contexto dijo sancho, tras el que el modelo conoce 15 continuaciones distintas. Con temperatura 1, la coma tiene un 40 \ Con temperatura 0,5, sube al 75,9 \ 97,3 \ 19,6 \ entre continuaciones raras. Por eso las temperaturas bajas se prefieren para tareas en las que hay una respuesta correcta (extraer datos, clasificar, resumir) y las altas, para tareas en las que se buscan alternativas (ideas, títulos, eslóganes). Muchos asistentes generan además varias respuestas posibles y dejan elegir o regenerar: cada vez se sortean de nuevo las palabras, y por eso la misma pregunta puede recibir respuestas distintas.
+
+El recurso U1-02 permite experimentar con la temperatura de forma interactiva: elegir un contexto del Quijote y ver cómo cambian las probabilidades de la siguiente palabra al mover el control.
+
+## El contexto: recordar y copiar
+
+El contexto es el texto anterior que el modelo tiene en cuenta para elegir la siguiente palabra. Un modelo de n-gramas mira solo unas pocas palabras; un gran modelo de lenguaje puede tener en cuenta decenas o cientos de miles de tokens, lo que se conoce como su ventana de contexto. Todo lo que queda fuera de esa ventana, el modelo no lo ve. El listado compara modelos de n-gramas con un contexto de una a cuatro palabras, de dos maneras: cuántas veces aciertan la siguiente palabra de la segunda parte del Quijote, que no han visto, y qué parte de un texto generado por ellos copia literalmente trozos de seis palabras de la primera parte.
+
+El resultado muestra un dilema central. Con una sola palabra de contexto, el modelo acierta la siguiente palabra el 14,6 \ palabras. Al alargar el contexto, acierta menos en el texto nuevo (12,1 \ 2,8 \ aparecieron exactamente igual en la primera; y copia cada vez más: con cuatro palabras de contexto, el 96 \ Un modelo con mucho contexto y pocos datos no generaliza: memoriza y repite.
+
+Los grandes modelos resuelven en parte el dilema gracias a los vectores de palabras: al representar de forma parecida contextos parecidos, pueden usar un contexto largo sin necesidad de haberlo visto idéntico. Pero el riesgo de reproducir literalmente fragmentos de los datos de entrenamiento no desaparece, sobre todo con textos que se repiten mucho en internet. Es una de las razones por las que el contenido generado puede plantear problemas de propiedad intelectual (sección).
+
+## Alucinaciones
+
+Un modelo de lenguaje produce texto probable, no texto verdadero. Cuando genera una afirmación falsa con apariencia de verdadera se dice que alucina. El listado le pide al modelo de n-gramas que complete la frase sancho panza era, que no aparece nunca en el Quijote.
+
+El modelo no duda: escribe que sancho panza era su hermano, que era fuerte y podía estar al riesgo de una cuchillada o que era la ocasión de su muerte. Cada frase está bien formada y suena al libro, y ninguna describe a Sancho tal como es en él. El modelo no tiene forma de saber que no sabe: ante una pregunta para la que no tiene datos, encadena palabras probables igual que cuando sí los tiene.
+
+Los grandes modelos alucinan mucho menos que este ejemplo, pero por la misma razón de fondo. Las alucinaciones típicas de los asistentes son referencias bibliográficas que no existen, cifras plausibles pero inventadas, citas atribuidas a quien no las dijo o artículos de una ley que no dicen lo que se afirma. La propia empresa que lanzó ChatGPT advertía en su presentación de que el asistente a veces escribe respuestas que suenan plausibles pero son incorrectas o no tienen sentido. La consecuencia práctica es una regla de oro: todo dato, cifra, cita o referencia que produzca un asistente debe comprobarse en una fuente fiable antes de usarse.
+
+## De los n-gramas a los grandes modelos de lenguaje
+
+Los asistentes actuales usan grandes modelos de lenguaje (large language models, LLM): redes neuronales de tipo transformer con miles de millones de parámetros, entrenadas con una parte enorme del texto disponible en internet, libros y código. Su entrenamiento tiene habitualmente tres fases:
+
+Preentrenamiento. El modelo aprende a predecir el siguiente token en billones de tokens de texto. Es la fase más costosa y la que le da el conocimiento del lenguaje y del mundo, con sus errores y sesgos. Ajuste con instrucciones. Se le enseñan ejemplos de conversaciones en las que una persona pide algo y recibe una buena respuesta, escritas por personas. Así aprende a seguir instrucciones en lugar de limitarse a continuar el texto. Ajuste con preferencias humanas. Varias personas comparan respuestas alternativas del modelo y señalan cuál prefieren; con esas comparaciones se entrena un segundo modelo que puntúa respuestas, y el primero se ajusta para obtener buenas puntuaciones. Es el aprendizaje por refuerzo a partir de la retroalimentación humana (RLHF).
+
+OpenAI describió así el entrenamiento de ChatGPT al presentarlo: un modelo "hermano" de InstructGPT, entrenado para seguir instrucciones con los mismos métodos de aprendizaje por refuerzo a partir de la retroalimentación humana. El resultado de las tres fases es un modelo que conversa con soltura, pero sigue siendo, en el fondo, el mismo mecanismo de la sección anterior: elige tokens probables.
+
+## Los asistentes de IA generativa
+
+## Qué hay dentro de un asistente
+
+Un asistente como ChatGPT, Microsoft Copilot o Gemini no es solo un modelo de lenguaje. Es un sistema que combina varias piezas: Uno o varios modelos de lenguaje, que generan las respuestas. Unas instrucciones de sistema, que el usuario no ve, en las que el fabricante indica al modelo cómo comportarse, qué no debe hacer y qué herramientas tiene. La conversación, que se envía entera al modelo en cada turno dentro de su ventana de contexto. Por eso el asistente "recuerda" lo dicho antes en la misma conversación y lo "olvida" cuando esta es demasiado larga o se empieza otra. Herramientas: buscar en internet, leer los archivos que el usuario adjunta, ejecutar cálculos, generar imágenes. El modelo decide cuándo usarlas y recibe sus resultados como texto. Datos de la organización, en los asistentes para empresas: correos, documentos o calendarios a los que el usuario tiene acceso, que el sistema busca y añade al contexto antes de que el modelo responda. A esto se le llama anclaje (grounding) o generación aumentada con recuperación. Filtros de seguridad, antes y después del modelo, para bloquear peticiones o respuestas no permitidas.
+
+Las tres herramientas que menciona el programa responden a este esquema. Microsoft 365 Copilot, disponible para empresas desde el 1 de noviembre de 2023, coordina modelos de lenguaje con el contenido de Microsoft Graph (correos, chats y documentos que el usuario tiene permiso para ver) y con las aplicaciones de Microsoft 365, como Word, Excel, PowerPoint, Outlook o Teams. Duet AI para Google Workspace pasó a llamarse Gemini para Google Workspace en febrero de 2024 e integra el asistente en las aplicaciones de Google. ChatGPT es el asistente conversacional de OpenAI, que también ofrece versiones para empresas. Las diferencias entre ellos están en qué modelos usan, a qué datos y aplicaciones se conectan, qué controles de privacidad ofrecen y cuánto cuestan, y cambian con frecuencia; el funcionamiento de fondo es el mismo.
+
+## Cómo encuentra un asistente los documentos de la empresa
+
+Cuando se pregunta a un asistente de empresa por un contrato o por lo que se habló en una reunión, el modelo no ha leído esos documentos durante su entrenamiento. El sistema hace antes una búsqueda: localiza los fragmentos de documentos más relacionados con la pregunta entre los que el usuario tiene permiso para ver, los añade al contexto y pide al modelo que responda a partir de ellos. Esta técnica se llama generación aumentada con recuperación (en inglés, retrieval-augmented generation, RAG). Los sistemas reales buscan con vectores como los de la sección; el listado usa un método clásico más sencillo, que puntúa cada capítulo del Quijote por las palabras que comparte con la pregunta, dando más peso a las palabras poco frecuentes.
+
+Entre los 126 capítulos de las dos partes, la búsqueda sitúa en primer lugar el capítulo VIII de la primera parte, el de la aventura de los molinos de viento, para la primera pregunta. Para la segunda, los tres primeros resultados son capítulos de la segunda parte que tratan del gobierno de Sancho: los consejos de don Quijote antes de partir, la toma de posesión de la ínsula y una conversación anterior sobre ella. Un asistente añadiría esos capítulos al contexto y redactaría la respuesta a partir de ellos.
+
+Este mecanismo explica tres comportamientos que se observan en la práctica: La calidad de la respuesta depende de la búsqueda. Si el documento relevante no se recupera, porque está mal titulado, escaneado como imagen o usa otras palabras, el modelo responderá con lo que tenga o con lo que recuerde de su entrenamiento. Los permisos importan. Un asistente de empresa bien configurado solo recupera lo que el usuario puede ver; pero si en la organización hay documentos compartidos con demasiada gente, el asistente los encontrará. Antes de desplegar un asistente conectado a los datos de la empresa conviene revisar quién tiene acceso a qué. Las respuestas pueden citar sus fuentes. Como los fragmentos recuperados se conocen, muchos asistentes indican de qué documento sale cada afirmación. Comprobar esas referencias es la forma más rápida de verificar la respuesta.
+
+## Qué hacen bien y qué hacen mal
+
+Por cómo funcionan, los asistentes son especialmente útiles en tareas en las que el lenguaje es lo principal y el resultado se puede revisar con facilidad: redactar borradores de correos, informes, ofertas o descripciones de productos; resumir documentos, reuniones o hilos de correo largos; reescribir un texto con otro tono, para otro público o en otro idioma; proponer ideas, esquemas, títulos o preguntas para una entrevista; explicar un concepto, un documento técnico o una fórmula de hoja de cálculo; extraer datos de un texto y darles una estructura, como una tabla.
+
+la respuesta depende de datos exactos que no están en el contexto (cifras, fechas, normativa vigente, referencias); se necesitan cálculos precisos y el asistente no usa una herramienta de cálculo; la información es posterior a los datos con que se entrenó el modelo y no se le da acceso a fuentes actualizadas; la decisión tiene consecuencias importantes para una persona y nadie revisa el resultado.
+
+## Usos en distintos sectores
+
+Casi cualquier sector tiene tareas de los tipos anteriores. En atención al cliente, un asistente puede proponer respuestas que un agente revisa antes de enviarlas. En administración y finanzas, resumir contratos o redactar informes a partir de datos que se le proporcionan. En recursos humanos, preparar descripciones de puestos o materiales de formación. En comercio, generar descripciones de productos o variantes de un anuncio. En educación, preparar ejercicios y explicaciones adaptadas. En todos los casos el patrón es el mismo: el asistente produce un primer borrador y una persona con criterio lo revisa, corrige y asume la responsabilidad del resultado. La unidad 2 estudia con detalle estas aplicaciones y los datos sobre su efecto en la productividad.
+
+## Usar la IA generativa de forma profesional
+
+## Anatomía de una buena instrucción
+
+Lo que se escribe a un asistente se llama instrucción o prompt. Como el modelo genera la continuación más probable de lo que recibe, una instrucción vaga produce una respuesta genérica, y una instrucción precisa, una respuesta útil. Una buena instrucción suele tener seis elementos:
+
+Rol: desde qué perspectiva debe responder ("actúa como responsable de atención al cliente de una tienda de electrodomésticos"). Tarea: qué se pide exactamente, con un verbo claro (redacta, resume, compara, clasifica). Contexto: la información que el asistente necesita y no tiene: quién es el destinatario, qué ha pasado, qué datos hay. Formato: cómo debe ser el resultado (longitud, tono, estructura, tabla, viñetas, idioma). Ejemplos: uno o dos modelos de lo que se espera, cuando el formato o el estilo son importantes. Restricciones: qué no debe hacer (no inventar datos, no prometer plazos, decir explícitamente si falta información).
+
+Plantilla para redactar un correo. Actúa como [rol]. Redacta un correo para [destinatario] con el objetivo de [objetivo]. Contexto: [hechos relevantes, en frases cortas]. El tono debe ser [formal, cercano, firme...] y la extensión, de unas [número] líneas. Incluye [elementos obligatorios]. No incluyas [lo que no debe aparecer]. Si te falta información para algún punto, señálalo entre corchetes en lugar de inventarla.
+
+Plantilla para resumir un documento. A continuación tienes [tipo de documento]. Resúmelo para [destinatario] en [número] puntos de una frase cada uno, centrándote en [decisiones, plazos, riesgos...]. Después, enumera las preguntas que el documento deja sin responder. Usa solo la información del documento; si algo no está, dilo.
+
+## Técnicas que mejoran los resultados
+
+Dar la información en lugar de pedirla. Pegar el documento, los datos o las notas de la reunión en la conversación reduce mucho las alucinaciones: el modelo trabaja con lo que tiene delante, no con lo que recuerda de su entrenamiento. Pedir que diga cuándo no sabe. Una instrucción explícita como "si no lo sabes, dilo" o "indica qué afirmaciones no puedes verificar" no elimina los errores, pero ayuda. Dividir las tareas largas. Primero el esquema, después cada apartado, después la revisión. Cada paso se puede comprobar y corregir. Pedir el razonamiento paso a paso en problemas con varios pasos, y revisar cada paso. Iterar. La primera respuesta es un borrador. Pedir cambios concretos ("más breve", "más formal", "añade un ejemplo") suele dar mejor resultado que volver a empezar. Guardar las instrucciones que funcionan. Una biblioteca de plantillas probadas para las tareas repetitivas de un puesto ahorra tiempo y da resultados más homogéneos.
+
+## Plantillas para tareas frecuentes
+
+Las plantillas siguientes sirven para las tareas más habituales en la oficina. Los corchetes indican lo que hay que completar. No son fórmulas mágicas: son listas de comprobación de lo que el asistente necesita saber. Atención al cliente: responder a una reclamación. Actúa como responsable de atención al cliente de [empresa], que vende [producto o servicio]. Te paso la reclamación de un cliente y la información del pedido. Redacta una respuesta que reconozca el problema, explique qué ha pasado según los datos del pedido y proponga [solución autorizada: reembolso, cambio, descuento]. Tono: cordial y concreto, sin fórmulas vacías. Máximo [número] líneas. No prometas nada que no figure en la solución autorizada. Reclamación: [texto]. Datos del pedido: [datos].
+
+Administración: extraer datos de documentos. De cada una de las facturas siguientes, extrae en una tabla: proveedor, número de factura, fecha, base imponible, tipo de IVA, cuota de IVA y total. Si algún dato no aparece o es ilegible, escribe "NO CONSTA" en lugar de deducirlo. Después de la tabla, señala las facturas en las que la base más la cuota no coincide con el total. Facturas: [texto].
+
+Recursos humanos: preparar una oferta de empleo. Redacta una oferta de empleo para el puesto de [puesto] en [empresa, sector y ubicación]. Funciones principales: [lista]. Requisitos imprescindibles: [lista]. Requisitos valorables: [lista]. Condiciones: [jornada, modalidad, salario]. Usa un lenguaje inclusivo, evita requisitos que no estén relacionados con el puesto y no incluyas ninguna preferencia por edad, sexo, origen o estado civil. Extensión: unas [número] palabras.
+
+Comercio: descripciones de producto. Escribe tres versiones de la descripción de [producto] para [canal: tienda en línea, catálogo, red social], dirigidas a [público]. Características comprobadas: [lista de datos técnicos]. Cada versión debe tener un máximo de [número] palabras y un enfoque distinto: [práctico, emocional, técnico]. Usa solo las características indicadas; no añadas prestaciones, certificaciones ni comparaciones con otras marcas.
+
+Reuniones: del acta a las tareas. A partir de las notas de la reunión que te paso, prepara: (1) un resumen de cinco líneas como máximo; (2) una tabla con las decisiones tomadas; (3) una tabla de tareas con responsable y fecha, solo si aparecen en las notas; (4) una lista de temas pendientes. No atribuyas a nadie opiniones o tareas que no figuren en las notas. Notas: [texto].
+
+Formación: preparar ejercicios. Prepara [número] preguntas de opción múltiple sobre el texto que te paso, para [perfil del alumnado]. Cada pregunta debe tener cuatro opciones, una sola correcta, y basarse únicamente en el texto. Indica la respuesta correcta y la frase del texto que la justifica. Texto: [texto].
+
+Las seis plantillas comparten dos rasgos: aportan los datos en lugar de pedirlos y dicen expresamente qué hacer cuando falta información. Son los dos hábitos que más reducen las alucinaciones.
+
+## Un caso completo: mejorar una instrucción en cuatro pasos
+
+Una técnica de administración tiene que avisar a los clientes de un cambio en el horario de atención telefónica. Su primera instrucción es la más habitual: Versión 1: la instrucción mínima. Escribe un correo para avisar del cambio de horario. El asistente no sabe de qué empresa se trata, cuál es el horario nuevo ni a quién va dirigido, así que tendrá que inventarlo o dejar huecos: el texto será genérico. El primer paso es añadir el contexto y los datos.
+
+Versión 2: contexto y datos. Escribe un correo para los clientes de [empresa], una gestoría, para avisar de que a partir del [fecha] el horario de atención telefónica será de [horario nuevo] en lugar de [horario anterior]. Las consultas por correo electrónico se siguen atendiendo igual.
+
+Ahora el contenido es correcto, pero el resultado puede ser demasiado largo o tener un tono que no encaja con la empresa. El segundo paso es fijar el formato y el tono. Versión 3: formato y tono. [Lo anterior.] El correo debe tener un asunto claro de menos de diez palabras y un cuerpo de cuatro a seis líneas, con tono cercano y profesional, tratando de usted. Destaca el horario nuevo en una línea aparte.
+
+El tercer paso es poner los límites: lo que el asistente no debe hacer y qué hacer si falta algo. Versión 4: restricciones. [Lo anterior.] No expliques los motivos del cambio ni pidas disculpas. No añadas teléfonos, direcciones ni enlaces que no te haya dado. Si crees que falta algún dato importante para el cliente, indícalo al final, fuera del correo.
+
+Por último, el cuarto paso no es una instrucción, sino una revisión: comprobar que el horario y la fecha del correo coinciden con los reales y que no se ha añadido nada que no estuviera en la instrucción. La versión 4 es más larga que la primera, pero se escribe una vez, se guarda como plantilla y se reutiliza para cualquier cambio de horario.
+
+## Revisar lo que produce un asistente
+
+Ninguna instrucción, por buena que sea, sustituye a la revisión. Una lista de comprobación breve sirve para casi cualquier texto generado: Datos: ¿cada nombre, cifra, fecha y cita coincide con la fuente? Añadidos: ¿hay algo que no estaba en la información de partida? Omisiones: ¿falta algo importante que sí estaba? Tono y destinatario: ¿se entiende y es adecuado para quien lo va a leer? Sesgos: ¿hay estereotipos, generalizaciones o un trato desigual? Confidencialidad: ¿se revela algo que no debería salir de la empresa? Responsabilidad: ¿estaría dispuesto a firmarlo como propio?
+
+## Qué no compartir
+
+Todo lo que se escribe en un asistente se envía a los servidores del proveedor. Antes de pegar un documento hay que saber qué condiciones de uso tiene el servicio que se está utilizando: si las conversaciones se guardan, durante cuánto tiempo, si se usan para entrenar modelos y quién puede verlas. Las versiones gratuitas para particulares y las versiones contratadas por una empresa suelen tener condiciones muy distintas. Como regla general, sin una autorización expresa de la organización, no deben introducirse datos personales de clientes o empleados, información confidencial, contraseñas ni documentos protegidos por un acuerdo de confidencialidad. La sección explica el marco legal.
+
+## Imágenes, sonido y vídeo
+
+## Generar imágenes: del ruido a la imagen
+
+Los generadores de imágenes más extendidos usan modelos de difusión. La idea es sorprendente: se entrena una red neuronal para quitar ruido a imágenes. Durante el entrenamiento, se toman millones de imágenes con su descripción, se les añade ruido aleatorio en distintas cantidades y la red aprende a estimar qué ruido se añadió, para poder restarlo. Para generar, se parte de ruido puro y se aplica la red muchas veces, quitando un poco de ruido en cada paso, guiada por el texto de la petición. Para que el proceso sea viable, los sistemas actuales no trabajan sobre los píxeles, sino sobre una versión comprimida de la imagen.
+
+El listado dibuja una imagen sencilla y la recorre en el sentido del entrenamiento: le añade cada vez más ruido. La figura muestra el proceso. Con t = 0,1 la imagen se reconoce sin esfuerzo; su parecido con la original (la correlación entre los valores de sus píxeles) es de 0,83. Con t = 0,3 aún se intuyen la casa y el sol (0,42); con t = 0,6 apenas (0,17); y con t = 1 solo queda ruido. Generar una imagen es recorrer este camino al revés, de derecha a izquierda, decidiendo en cada paso qué estructura esconde el ruido. Como la red solo ha aprendido de las imágenes de su entrenamiento, reproduce sus estilos, sus estereotipos y, a veces, elementos de imágenes concretas.
+
+## Sonido y voz
+
+Para un ordenador, un sonido es una lista de números: la presión del aire medida muchas veces por segundo. El listado sintetiza tres notas musicales. Un segundo y medio de audio son 24 000 números, a razón de 16 000 por segundo. La figura muestra la onda y su espectrograma, que representa qué frecuencias suenan en cada instante: las tres franjas horizontales son las tres notas. Los generadores de voz y de música aprenden a producir espectrogramas o directamente ondas, con técnicas parecidas a las de las imágenes y los textos. Con unos pocos minutos, o incluso segundos, de grabación de una persona, algunos sistemas imitan su voz, lo que abre posibilidades útiles (doblaje, accesibilidad) y riesgos evidentes de suplantación.
+
+## Vídeo
+
+Un vídeo es una secuencia de imágenes, normalmente veinticuatro o más por segundo, a menudo acompañada de sonido. Los generadores de vídeo extienden las técnicas de difusión para que las imágenes sucesivas sean coherentes entre sí. Es la modalidad más costosa de generar y la que plantea los mayores riesgos de desinformación, porque un vídeo falso de una persona real diciendo algo que no dijo puede resultar muy convincente.
+
+## Ética, riesgos y legislación
+
+## Los riesgos
+
+Las guías éticas sobre IA publicadas por gobiernos, empresas y organismos internacionales coinciden sobre todo en unos pocos principios: transparencia, justicia y equidad, no causar daño, responsabilidad y privacidad. En la IA generativa, esos principios se concretan en riesgos reconocibles:
+
+Errores con apariencia de verdad. Las alucinaciones de la sección: el riesgo más frecuente en el trabajo diario. Sesgos. Los modelos aprenden de textos e imágenes producidos por personas, con sus estereotipos. Un modelo que imita el lenguaje sin entenderlo puede reproducir y amplificar esos sesgos, y entrenar modelos cada vez mayores tiene además costes ambientales y económicos que no se reparten por igual. Privacidad. Los datos personales introducidos en un asistente, o presentes en los datos de entrenamiento, pueden acabar donde no deben. Propiedad intelectual. El contenido generado puede parecerse demasiado a obras protegidas, y los propios datos de entrenamiento incluyen obras ajenas. Suplantación y desinformación. Imágenes, voces y vídeos falsos de personas reales (deepfakes). Dependencia y pérdida de criterio. Aceptar sin revisar lo que produce un asistente traslada la responsabilidad de una decisión a una herramienta que no la puede asumir. Consumo de energía. Entrenar y usar grandes modelos exige centros de datos con un consumo energético considerable, cuya evolución depende de cómo mejore su eficiencia.
+
+## Protección de datos
+
+En la Unión Europea, cualquier tratamiento de datos personales, incluido introducirlos en un asistente de IA, está sujeto al Reglamento General de Protección de Datos. Para un usuario profesional, sus consecuencias prácticas son claras: hace falta una base legal para tratar los datos, solo deben usarse los necesarios para la finalidad (minimización), los datos de salud, ideología u origen étnico tienen una protección reforzada, y las personas tienen derecho a no ser objeto de decisiones basadas únicamente en un tratamiento automatizado que les afecten de forma significativa, salvo excepciones y con garantías. Una empresa que quiera usar asistentes con datos de clientes o empleados debe hacerlo con servicios contratados que ofrezcan las garantías adecuadas y con instrucciones claras para su plantilla.
+
+## Propiedad intelectual
+
+La ley española considera autor a la persona natural que crea una obra literaria, artística o científica. De ahí se sigue que un texto o una imagen generados íntegramente por una máquina, sin una aportación creativa humana, difícilmente pueden considerarse una obra protegida a favor de la máquina; la protección de lo que se crea con ayuda de la IA dependerá de la aportación creativa de la persona. Al mismo tiempo, quien usa contenido generado debe asegurarse de que no reproduce obras ajenas protegidas, como mostraba el modelo de la sección cuando copiaba literalmente el Quijote (en su caso, sin problema, porque es de dominio público). Para uso profesional, conviene revisar las condiciones del servicio sobre la titularidad de los resultados y evitar pedir contenidos "al estilo de" autores o marcas concretos.
+
+## El Reglamento de Inteligencia Artificial
+
+El Reglamento (UE) 2024/1689 regula los sistemas de IA según su nivel de riesgo: prohíbe algunas prácticas, impone requisitos estrictos a los sistemas de alto riesgo (por ejemplo, los usados para seleccionar personal o evaluar la solvencia), establece obligaciones de transparencia y regula los modelos de IA de uso general, como los grandes modelos de lenguaje. Fue modificado por el Reglamento (UE) 2026/1744, de 8 de julio de 2026, que aplazó las obligaciones de los sistemas de alto riesgo.
+
+Para quien usa IA generativa en su trabajo, las obligaciones de transparencia del artículo 50 son las más cercanas, y se aplican desde el 2 de agosto de 2026; la reforma no las aplazó. En esencia, las personas deben saber cuándo interactúan con un sistema de IA; los proveedores de sistemas que generan contenido sintético deben marcarlo de forma detectable por máquina (con un plazo adicional hasta el 2 de diciembre de 2026 para los sistemas que ya estaban en el mercado); y quien utilice un sistema para generar ultrafalsificaciones (deepfakes) o textos publicados para informar al público sobre asuntos de interés público debe indicar que han sido generados o manipulados artificialmente, con algunas excepciones, como los textos que han pasado por revisión humana y de los que alguien asume la responsabilidad editorial. Como el reglamento se está desarrollando con guías y códigos de buenas prácticas, antes de un proyecto concreto conviene consultar la versión consolidada vigente y las orientaciones oficiales.
+
+Reglamento de IA, artículo 50: obligaciones de transparencia. Proveedores de sistemas que interactúan con personas (como un asistente de conversación): deben diseñarlos para que las personas sepan que hablan con una IA, salvo que resulte evidente. Proveedores de sistemas que generan audio, imagen, vídeo o texto sintéticos: deben marcar los resultados en un formato legible por máquina que permita detectar que son artificiales. Responsables del despliegue de sistemas de reconocimiento de emociones o de categorización biométrica: deben informar a las personas expuestas. Responsables del despliegue que generen ultrafalsificaciones: deben hacer público que el contenido es artificial, con un régimen más ligero para obras evidentemente artísticas, satíricas o de ficción. Responsables del despliegue que generen texto publicado para informar al público sobre asuntos de interés público: deben indicar que es artificial, salvo que haya pasado por revisión humana y alguien asuma la responsabilidad editorial.
+
+Una empresa que usa un asistente es, a efectos del reglamento, responsable del despliegue. Fuente:, art. 50.
+
+## Una política de uso para la empresa
+
+Muchas organizaciones resumen todo lo anterior en una política interna de uso de la IA generativa. Suele responder a pocas preguntas: qué herramientas están autorizadas y con qué tipo de cuenta; qué datos no pueden introducirse; qué usos están permitidos y cuáles necesitan autorización; quién revisa el contenido generado antes de publicarlo o enviarlo; cómo se indica que un contenido ha sido generado con IA; y a quién se comunican los problemas. Tener esa política por escrito, y formar a la plantilla en ella, es la forma más sencilla de aprovechar la IA generativa sin exponerse a sus riesgos.
+
+Objeto y alcance: a quién se aplica y qué herramientas cubre. Herramientas autorizadas: cuáles, con qué cuentas y quién las administra. Datos: categorías prohibidas (datos personales sin base legal, datos de salud, secretos empresariales, información de clientes bajo confidencialidad) y categorías permitidas. Usos: permitidos, que requieren autorización y prohibidos (por ejemplo, decidir sobre personas sin revisión humana). Revisión: quién revisa qué antes de enviarlo o publicarlo. Transparencia: cuándo y cómo se indica que un contenido se ha generado con IA. Propiedad intelectual: uso de contenidos generados y respeto de obras ajenas. Incidencias y formación: a quién se comunican los problemas y qué formación recibe la plantilla.
+
+Un modelo de lenguaje elige palabras probables, una tras otra, a partir de lo que aprendió de enormes cantidades de texto. De ahí vienen a la vez su soltura y sus errores. Usarlo bien exige darle contexto, pedirle lo que se necesita con precisión, comprobar lo que produce y respetar las normas sobre datos, autoría y transparencia. La unidad siguiente aplica estas ideas a la mejora de la productividad en la empresa.

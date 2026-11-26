@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U1-02 · La temperatura y la siguiente palabra · IFCD0099</title>
+<link rel="stylesheet" href="../estilo.css">
+<style>
+.ctl{margin:.6em 0}.ctl label{margin-right:1em}
+.fila{display:flex;align-items:center;gap:.5em;margin:2px 0;font-size:.95em}
+.pal{width:8em;text-align:right;font-family:monospace}
+.barra{height:1.1em;background:#3b7fb6}
+.val{font-family:monospace;width:4.5em}
+#sorteo{font-family:monospace;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="cod">IFCD0099 · Unidad 1 · U1-02 · Explora</div>
+<h1>La temperatura y la siguiente palabra</h1></header>
+<main>
+<p>El modelo de trigramas del apartado 1.4 del libro, entrenado con la primera parte del Quijote.
+Elige un contexto de dos palabras y mueve la temperatura: las barras muestran la probabilidad de
+cada palabra siguiente. Con temperatura 1 se respetan las frecuencias del libro; por debajo, la
+favorita gana todavía más; por encima, las probabilidades se igualan.</p>
+<div class="ctl">
+<label>Contexto: <select id="ctx"></select></label>
+<label>Temperatura: <input type="range" id="t" min="0.1" max="3" step="0.1" value="1">
+<strong id="vt">1.0</strong></label>
+</div>
+<p id="info"></p>
+<div id="barras"></div>
+<p><button id="sortear">Sortear 20 palabras</button></p>
+<p id="sorteo"></p>
+<p><strong>Prueba.</strong> Con «dijo sancho» y temperatura 0,5, ¿cuántas de las 20 palabras
+sorteadas son una coma? ¿Y con temperatura 2? Compáralo con el listado <code>a10_probs.py</code>
+del libro.</p>
+</main>
+<footer>Recurso complementario del libro <em>Inteligencia Artificial Generativa y Mejora de la
+Productividad</em> (IFCD0099). Texto: <em>Don Quijote</em>, Proyecto Gutenberg n.º 2000, dominio
+público.</footer>
+<script>
+const pc=v=>(100*v).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const D={"la mancha": [[",", 34], ["soneto", 6], ["capítulo", 4], [".", 3], ["en", 2], ["y", 2], [";", 2], ["tasa", 1], ["urganda", 1], ["el", 1], ["estando", 1], ["que", 1], ["respondió", 1], ["no", 1], ["dijo", 1], ["tomar", 1], ["de", 1]], "dijo sancho": [[",", 32], [".", 12], [";", 9], ["que", 7], ["panza", 4], [":", 4], ["no", 3], ["para", 2], ["si", 1], ["a", 1], ["lo", 1], ["se", 1], ["en", 1], ["es", 1], ["he", 1]], "el famoso": [["don", 3], ["feliciano", 1], ["caballero", 1], ["entierro", 1], ["ginés", 1], ["amadís", 1], ["poeta", 1], ["juan", 1], ["señor", 1], ["campo", 1]], "don quijote": [[",", 312], [".", 95], ["de", 49], [";", 48], ["que", 40], ["y", 25], [":", 24], ["se", 18], ["en", 13], ["estaba", 12], ["le", 11], ["la", 8], ["con", 8], ["a", 7], ["había", 7], ["decía", 6], ["no", 6], ["dijo", 5], ["lo", 4], ["!", 3], ["un", 3], ["tuvo", 3], ["los", 3], ["como", 3], ["sobre", 3], ["del", 3], ["al", 3], ["para", 3], ["ausencias", 3], ["vino", 2], ["cuando", 2], ["salió", 2], ["encima", 2], ["respondió", 2], ["mío", 2], ["qué", 2], ["era", 2], ["porque", 2], ["por", 2], ["pasaba", 2], ["el", 2], ["epitafio", 2], ["soneto", 1], ["hechas", 1], ["todas", 1], ["palabra", 1], ["las", 1], ["tantos", 1], ["creyó", 1], ["mil", 1], ["orden", 1], ["podemos", 1], ["contra", 1], ["pedía", 1], ["si", 1], ["llegó", 1], ["hubo", 1], ["estando", 1], ["rogó", 1], ["falto", 1], ["les", 1], ["una", 1], ["atravesado", 1], ["sana", 1], ["trabajaba", 1], ["fuera", 1], ["te", 1], ["suceden", 1], ["preguntó", 1], ["mirar", 1], ["tenía", 1], ["todo", 1], ["vio", 1], ["veía", 1], ["despojar", 1], ["alzó", 1], ["entró", 1], ["cómo", 1], ["escuchaba", 1], ["son", 1], ["nombrar", 1], ["volvió", 1], ["encomendó", 1], ["acabó", 1], ["vendría", 1], ["entre", 1], ["sobremanera", 1], ["diría", 1], ["acabóse", 1], ["prosiguió", 1], ["daría", 1], ["ya", 1], ["atado", 1], ["desde", 1], ["dio", 1], ["sostenía", 1], ["quitó", 1], ["estos", 1], ["delante", 1], ["sin", 1], ["ha", 1], ["conocían", 1], ["puso", 1], ["traía", 1], ["esto", 1], ["hacer", 1], ["libre", 1], ["consolado", 1], ["iba", 1], ["deja", 1], ["¡", 1], ["escuchando", 1], ["hallo", 1], ["hacía", 1], ["tres", 1], ["?", 1], ["debía", 1], ["adonde", 1], ["hizo", 1]], "mi señor": [["don", 6], ["tío", 3], ["?", 2], ["el", 2], [",", 2], ["!", 1], ["poder", 1], ["licenciado", 1], ["anselmo", 1], ["no", 1], ["la", 1], ["en", 1], ["le", 1], ["estuviera", 1], ["se", 1], ["que", 1]], "vuestra merced": [[",", 75], ["dice", 17], ["que", 15], ["se", 11], ["en", 10], ["ha", 10], ["me", 9], [".", 7], ["dijo", 7], ["la", 7], ["le", 7], ["a", 5], ["de", 5], ["lo", 5], ["el", 5], ["bien", 4], ["no", 4], ["si", 4], ["es", 3], ["respondió", 3], ["quiere", 3], ["las", 3], ["y", 3], ["sea", 2], ["?", 2], ["decir", 2], ["ahí", 2], ["como", 2], ["ahora", 2], [";", 2], ["qué", 2], ["darme", 2], ["puede", 2], ["va", 2], ["deste", 2], ["una", 2], ["tiene", 2], ["tan", 2], ["serán", 1], ["muy", 1], ["acertado", 1], ["quedará", 1], ["desta", 1], ["!", 1], ["mandar", 1], ["servido", 1], ["yo", 1], ["tales", 1], ["acomodarse", 1], ["parece", 1], ["también", 1], ["dio", 1], ["menos", 1], ["replicó", 1], ["con", 1], ["viniese", 1], ["tener", 1], ["más", 1], ["contra", 1], ["juró", 1], ["satisfecho", 1], ["descubra", 1], ["acometer", 1], ["apartado", 1], ["desistir", 1], ["contando", 1], ["atento", 1], ["cuenta", 1], ["ya", 1], ["poner", 1], ["viera", 1], ["derribó", 1], ["busca", 1], ["muestre", 1], ["llegue", 1], ["piensa", 1], ["nos", 1], ["nombró", 1], ["alto", 1], ["ser", 1], ["pasara", 1], ["cómo", 1], ["dirá", 1], ["hacer", 1], ["estaba", 1], ["pudiera", 1], ["razón", 1], ["dos", 1], ["gusta", 1], ["desea", 1], ["esté", 1], ["caminan", 1], ["está", 1], ["redundara", 1], ["desnudarse", 1], ["un", 1], ["fue", 1], ["lastimado", 1], ["caminar", 1], ["traspuso", 1], ["quemar", 1], ["pase", 1], ["entrar", 1], ["trae", 1], ["cuando", 1], ["alcance", 1], ["mire", 1], ["por", 1], ["probase", 1], ["han", 1], ["su", 1], ["créame", 1]], "la sin": [["par", 6], ["ventura", 2]], "el cura": [[",", 60], ["y", 21], [".", 11], ["que", 10], ["le", 10], ["de", 6], ["se", 6], ["a", 6], ["no", 5], [":", 5], [";", 5], ["fue", 4], ["en", 3], ["quiso", 3], ["la", 3], ["decía", 2], ["lo", 2], ["había", 2], ["tan", 1], ["es", 1], ["son", 1], ["los", 1], ["algunas", 1], ["algún", 1], ["acomodó", 1], ["comenzó", 1], ["consolarla", 1], ["sino", 1], ["admirado", 1], ["ni", 1], ["porque", 1], ["refiriéndola", 1], ["dijese", 1], ["leyó", 1], ["para", 1], ["me", 1], ["ruy", 1], ["al", 1], ["quería", 1], ["daba", 1], ["qué", 1], ["decir", 1], ["ofreció", 1], ["el", 1], ["tanto", 1], ["dicho", 1], ["les", 1], ["encargó", 1]]};
+const sel=document.getElementById('ctx'),T=document.getElementById('t');
+Object.keys(D).forEach(k=>{const o=document.createElement('option');o.textContent=k;sel.append(o)});
+sel.value='dijo sancho';
+function probs(){const t=+T.value,l=D[sel.value];
+ const w=l.map(([p,n])=>Math.pow(n,1/t)),s=w.reduce((a,b)=>a+b,0);
+ return l.map(([p,n],i)=>[p,n,w[i]/s]);}
+function dibuja(){document.getElementById('vt').textContent=(+T.value).toLocaleString('es-ES',{minimumFractionDigits:1});
+ const p=probs(),tot=p.reduce((a,x)=>a+x[1],0);
+ document.getElementById('info').textContent='«'+sel.value+'» aparece '+tot+
+  ' veces en la primera parte, seguida de '+p.length+' palabras distintas.';
+ const top=p.slice(0,12),resto=p.slice(12).reduce((a,x)=>a+x[2],0);
+ let h='';top.forEach(([w,n,q])=>{h+='<div class="fila"><span class="pal">'+w+'</span>'+
+  '<span class="val">'+pc(q)+'</span><span class="barra" style="width:'+
+  (400*q).toFixed(0)+'px"></span></div>'});
+ if(p.length>12)h+='<div class="fila"><span class="pal">otras '+(p.length-12)+
+  '</span><span class="val">'+pc(resto)+'</span><span class="barra" style="width:'+
+  (400*resto).toFixed(0)+'px;background:#999"></span></div>';
+ document.getElementById('barras').innerHTML=h;document.getElementById('sorteo').textContent='';}
+document.getElementById('sortear').onclick=()=>{const p=probs();let r=[];
+ for(let k=0;k<20;k++){let u=Math.random(),a=0;for(const [w,n,q] of p){a+=q;if(u<=a){r.push(w);break}}}
+ document.getElementById('sorteo').textContent=sel.value+' → '+r.join('  ');};
+sel.onchange=dibuja;T.oninput=dibuja;dibuja();
+</script>
+</body>
+</html>

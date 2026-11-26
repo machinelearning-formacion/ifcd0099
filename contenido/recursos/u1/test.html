@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U1-04 · Test de autoevaluación · IFCD0099</title>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header><div class="cod">IFCD0099 · Unidad 1 · U1-04 · Comprueba</div>
+<h1>Test de la Unidad 1</h1></header>
+<main>
+<p>Doce preguntas sobre la unidad. Al corregir verás la explicación y el apartado del libro donde
+repasarla. Tus respuestas no se guardan ni se envían a ningún sitio.</p>
+<form id="f"></form>
+<button type="button" id="b">Corregir</button>
+<p id="nota" class="res"></p>
+</main>
+<footer>Recurso complementario del libro <em>Inteligencia Artificial Generativa y Mejora de la Productividad</em> (IFCD0099).</footer>
+<script>
+const P=[
+ {q:"¿Qué distingue a la IA generativa de otras formas de IA?",
+  o:["Crea contenido nuevo: textos, imágenes, sonido, vídeo o código", "Solo clasifica datos en categorías", "No usa aprendizaje automático", "Solo funciona con imágenes"],c:0,
+  e:"Un clasificador de correo no es generativo; un sistema que redacta la respuesta, sí.",s:"1.1"},
+ {q:"¿Qué lección dejó ELIZA (1966)?",
+  o:["Que parecer que se entiende no es lo mismo que entender", "Que los ordenadores pueden pensar", "Que las reglas escritas a mano no funcionan nunca", "Que hacen falta redes neuronales para conversar"],c:0,
+  e:"ELIZA respondía con frases preparadas a partir de palabras clave.",s:"1.1"},
+ {q:"¿Qué es un token?",
+  o:["Cada uno de los trozos, a menudo subpalabras, en que un modelo de lenguaje divide el texto", "Una palabra completa del diccionario", "Una contraseña del servicio", "Una frase entera"],c:0,
+  e:"«Teletrabajo» se dividía en varios trozos conocidos.",s:"1.3"},
+ {q:"En el modelo de n-gramas del Quijote, ¿qué sigue con más probabilidad a «la mancha»?",
+  o:["Una coma", "La palabra «soneto»", "La palabra «capítulo»", "Un punto"],c:0,
+  e:"La coma aparecía el 54 % de las veces.",s:"1.3"},
+ {q:"¿Qué efecto tiene bajar la temperatura?",
+  o:["El modelo elige casi siempre la palabra más probable y el texto se vuelve repetitivo", "El texto se vuelve más variado", "El modelo aprende más deprisa", "El modelo usa menos tokens"],c:0,
+  e:"Con temperatura 0,1 el modelo caía en un bucle.",s:"1.4"},
+ {q:"Con cuatro palabras de contexto y pocos datos, ¿qué hacía el modelo de n-gramas?",
+  o:["Copiaba literalmente el 96 % de los trozos de seis palabras que escribía", "Acertaba más con textos nuevos", "No generaba nada", "Inventaba palabras nuevas"],c:0,
+  e:"Mucho contexto y pocos datos: memoriza y repite.",s:"1.4"},
+ {q:"¿Por qué alucina un modelo de lenguaje?",
+  o:["Porque encadena palabras probables, no verdaderas, y no sabe cuándo no sabe", "Porque tiene un error de programación", "Porque se le da demasiado contexto", "Porque la temperatura es cero"],c:0,
+  e:"«Sancho Panza era su hermano»: bien formado y falso.",s:"1.4"},
+ {q:"¿Qué añade el ajuste con preferencias humanas (RLHF)?",
+  o:["Ajusta el modelo para que dé respuestas que las personas prefieren", "Le enseña el idioma", "Le permite navegar por internet", "Elimina las alucinaciones"],c:0,
+  e:"Personas comparan respuestas y un segundo modelo aprende a puntuarlas.",s:"1.4"},
+ {q:"¿Qué hace un asistente de empresa antes de responder sobre documentos internos?",
+  o:["Busca los fragmentos relevantes a los que el usuario tiene acceso y los añade al contexto", "Vuelve a entrenar el modelo", "Lee todos los documentos de la empresa", "Inventa la respuesta"],c:0,
+  e:"Es la generación aumentada con recuperación.",s:"1.5"},
+ {q:"¿Qué elemento de una buena instrucción más reduce las alucinaciones?",
+  o:["Dar los datos en lugar de pedirlos y decir qué hacer si falta información", "Escribirla en mayúsculas", "Hacerla lo más corta posible", "Pedir que sea creativo"],c:0,
+  e:"El modelo trabaja con lo que tiene delante.",s:"1.6"},
+ {q:"¿Cómo genera imágenes un modelo de difusión?",
+  o:["Parte de ruido y lo va quitando paso a paso, guiado por el texto", "Copia imágenes de internet", "Dibuja trazos como una persona", "Combina fotos al azar"],c:0,
+  e:"Se entrena para estimar el ruido añadido a imágenes.",s:"1.7"},
+ {q:"¿Desde cuándo se aplican las obligaciones de transparencia del artículo 50 del Reglamento de IA?",
+  o:["Desde el 2 de agosto de 2026", "Desde 2030", "No se aplican a la IA generativa", "Se aplazaron a 2028"],c:0,
+  e:"La reforma de 2026 no las aplazó.",s:"1.8"}
+];
+P.forEach((p,i)=>{const k=(i*3+1)%4;p.o=[...p.o.slice(k),...p.o.slice(0,k)];p.c=(p.c-k+4)%4});  // reparte la respuesta correcta
+const f=document.getElementById('f');
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='preg';
+ d.innerHTML='<p>'+(i+1)+'. '+p.q+'</p>'+p.o.map((o,j)=>'<label><input type="radio" name="p'+i+'" value="'+j+'"> '+o+'</label>').join('')+'<div class="fb" id="fb'+i+'"></div>';
+ f.append(d)});
+document.getElementById('b').onclick=()=>{let ok=0;
+ P.forEach((p,i)=>{const s=f.querySelector('input[name=p'+i+']:checked');const fb=document.getElementById('fb'+i);
+  const bien=s&&+s.value===p.c;if(bien)ok++;
+  fb.innerHTML=(bien?'<span class="ok">Correcto.</span> ':'<span class="mal">'+(s?'No es correcto.':'Sin responder.')+'</span> Respuesta: '+p.o[p.c]+'. ')+p.e+' <em>Repasa el apartado '+p.s+'.</em>'});
+ document.getElementById('nota').textContent='Aciertos: '+ok+' de '+P.length;};
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U2-03 · Test de autoevaluación · IFCD0099</title>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header><div class="cod">IFCD0099 · Unidad 2 · U2-03 · Comprueba</div>
+<h1>Test de la Unidad 2</h1></header>
+<main>
+<p>Diez preguntas sobre la unidad. Al corregir verás la explicación y el apartado del libro donde
+repasarla. Tus respuestas no se guardan ni se envían a ningún sitio.</p>
+<form id="f"></form>
+<button type="button" id="b">Corregir</button>
+<p id="nota" class="res"></p>
+</main>
+<footer>Recurso complementario del libro <em>Inteligencia Artificial Generativa y Mejora de la Productividad</em> (IFCD0099).</footer>
+<script>
+const P=[
+ {q:"En el estudio de atención al cliente, ¿quién mejoró más con el asistente?",
+  o:["Los agentes novatos o menos cualificados (34 %)", "Los más expertos", "Todos por igual", "Nadie"],c:0,
+  e:"La media fue del 14 %, con efecto mínimo en los expertos.",s:"2.1"},
+ {q:"¿Qué es la «frontera tecnológica irregular»?",
+  o:["Tareas igual de difíciles para una persona pueden quedar dentro o fuera de lo que el modelo hace bien", "El límite de tokens de un modelo", "La frontera entre países con IA", "El precio máximo de las licencias"],c:0,
+  e:"Fuera de la frontera, quienes usaban el asistente acertaron menos.",s:"2.1"},
+ {q:"En el inventario de ejemplo, ¿qué tarea salió primera?",
+  o:["Responder consultas por correo", "Archivar documentos", "Revisar contratos", "Planificar la agenda"],c:0,
+  e:"Mucho tiempo, mucho lenguaje y riesgo moderado.",s:"2.2"},
+ {q:"En el cálculo de ejemplo, ¿cuántos minutos extra de revisión anulaban el ahorro?",
+  o:["Unos 8,3 minutos por tarea", "1 minuto", "25 minutos", "Ninguno: siempre se ahorra"],c:0,
+  e:"La revisión decide si el asistente compensa.",s:"2.3"},
+ {q:"¿Por qué un asistente integrado en las aplicaciones de oficina da mejores resultados que uno independiente?",
+  o:["Porque puede leer el contexto: el documento, el hilo o la transcripción", "Porque usa otro tipo de modelo", "Porque nunca se equivoca", "Porque no envía datos al proveedor"],c:0,
+  e:"El contexto es la clave.",s:"2.4"},
+ {q:"¿Cuántos de los diez mensajes nuevos clasificaron bien las reglas?",
+  o:["Seis", "Diez", "Dos", "Ocho"],c:0,
+  e:"Lo que se ajusta a unos ejemplos no tiene por qué generalizar.",s:"2.6"},
+ {q:"En la extracción de facturas, ¿qué hacía el sistema con la factura sin fecha?",
+  o:["La marcaba para revisión en lugar de rellenarla", "Inventaba una fecha", "La borraba", "Le ponía la fecha de hoy"],c:0,
+  e:"Extraer, comprobar y dejar a una persona lo que no cuadra.",s:"2.6"},
+ {q:"¿Para qué sirve el umbral del asistente de preguntas frecuentes?",
+  o:["Para responder «no lo encuentro» cuando ningún fragmento es suficientemente parecido", "Para limitar el número de preguntas", "Para elegir el idioma", "Para acelerar la búsqueda"],c:0,
+  e:"Un asistente que responde a todo es más peligroso.",s:"2.7"},
+ {q:"¿Qué es la inyección indirecta de instrucciones?",
+  o:["Instrucciones dirigidas al modelo escondidas en un correo, página o documento que procesa", "Un tipo de virus informático", "Una técnica para entrenar modelos", "Un error de la conexión"],c:0,
+  e:"El modelo no distingue con fiabilidad datos e instrucciones.",s:"2.8"},
+ {q:"Con 10 personas, ¿qué diseño de piloto detectaba mejor la mejora?",
+  o:["Medir a las mismas personas antes y después", "Comparar dos grupos distintos", "Preguntar la opinión a los participantes", "Medir un solo día"],c:0,
+  e:"Desaparecen las diferencias entre personas.",s:"2.10"}
+];
+P.forEach((p,i)=>{const k=(i*3+1)%4;p.o=[...p.o.slice(k),...p.o.slice(0,k)];p.c=(p.c-k+4)%4});  // reparte la respuesta correcta
+const f=document.getElementById('f');
+P.forEach((p,i)=>{const d=document.createElement('div');d.className='preg';
+ d.innerHTML='<p>'+(i+1)+'. '+p.q+'</p>'+p.o.map((o,j)=>'<label><input type="radio" name="p'+i+'" value="'+j+'"> '+o+'</label>').join('')+'<div class="fb" id="fb'+i+'"></div>';
+ f.append(d)});
+document.getElementById('b').onclick=()=>{let ok=0;
+ P.forEach((p,i)=>{const s=f.querySelector('input[name=p'+i+']:checked');const fb=document.getElementById('fb'+i);
+  const bien=s&&+s.value===p.c;if(bien)ok++;
+  fb.innerHTML=(bien?'<span class="ok">Correcto.</span> ':'<span class="mal">'+(s?'No es correcto.':'Sin responder.')+'</span> Respuesta: '+p.o[p.c]+'. ')+p.e+' <em>Repasa el apartado '+p.s+'.</em>'});
+ document.getElementById('nota').textContent='Aciertos: '+ok+' de '+P.length;};
+</script>
+</body>
+</html>
