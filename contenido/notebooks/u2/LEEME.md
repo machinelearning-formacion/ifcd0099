@@ -6,4 +6,4 @@
 - `unidad1.txt`: texto de la Unidad 1 del libro, sin listados ni figuras, para el asistente de
   preguntas frecuentes de `b4_faq.py`.
 - El inventario de tareas y los parámetros de ahorro y de los pilotos son supuestos de ejemplo,
-  indicados como tales en el libro.
+  indicados como tales en la Unidad 2.
